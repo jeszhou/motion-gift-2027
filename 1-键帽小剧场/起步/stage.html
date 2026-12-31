@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>键帽小剧场</title>
+<style>
+*{box-sizing:border-box}body{--blue:#194cc6;--hot:#ec391e;--deep:#123786;--ink:#142746;--p:#fff9e9;color:var(--ink);background:var(--blue);margin:0;padding:clamp(16px,4vw,60px);font:16px/1.55 -apple-system,"PingFang SC",sans-serif;transition:background .25s}body.alt{--blue:#087b76;--hot:#ea5517;--deep:#0a5550;--ink:#122d2b}
+main{margin:auto;max-width:1130px;border-radius:22px;background:#efe9d9;padding:clamp(14px,3vw,34px);box-shadow:0 7px #b5af9d,0 22px 36px #061e4455}header,.tabs,footer,.line{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-1px;line-height:1.2;margin:0}header{margin-bottom:23px}header em{display:inline-grid;place-items:center;background:var(--hot);color:var(--p);font:900 36px Arial;width:1.36em;height:1.28em;margin-right:15px;vertical-align:middle;transform:rotate(-8deg);border-radius:10px;box-shadow:0 4px #a02e16,inset 0 2px 3px #ffffff9e}
+small,#time,b{font:700 13px ui-monospace,monospace;letter-spacing:1px}small{color:var(--blue);display:block;margin-top:11px}
+button{background:var(--p);font:inherit;font-weight:650;color:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;box-shadow:0 4px 0 #bcb59f,0 6px 7px #1b284422;transition:transform .17s}button:hover{transform:translateY(-2px)}button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}button[aria-pressed=true]{background:var(--blue);box-shadow:0 4px var(--deep);color:white}
+section{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:22px;align-items:stretch}
+figure{margin:0;position:relative}video{width:100%;display:block;aspect-ratio:16/9;border:6px solid var(--ink);border-radius:12px;background:#142746;object-fit:contain}aside{display:grid;align-content:stretch;gap:12px;padding-bottom:4px}aside button{text-align:left;line-height:1.4}b{display:inline-block;min-width:55px;opacity:.75}aside span{display:block;font-size:13px;opacity:.82;font-weight:400;margin-top:3px}.line{margin:14px 0 22px;line-height:1.5;min-height:2.5em}.line strong{font-size:15px}.dot{background:var(--hot);display:inline-block;margin-right:8px;width:.7em;height:.7em;vertical-align:baseline;border-radius:50%}footer{border-top:1px solid #18284432;padding-top:21px}#prompt{flex:1;min-width:225px;font-size:17px;font-weight:600;user-select:all}#copy{background:var(--hot);box-shadow:0 4px #a02e16;color:white}
+@media(max-width:790px){section{grid-template-columns:100%;gap:14px}aside{display:flex;overflow:auto;padding:2px 0 8px;gap:9px}aside button{font-size:14px;white-space:nowrap;padding:9px}aside span{display:none}b{display:block}header{gap:15px}.tabs{gap:10px}small{letter-spacing:0}.line{margin:8px 0 14px}}
+</style>
+<main>
+<header><div><h1><em>?</em>键帽小剧场</h1><small>KEYCAP THEATRE</small></div><div class="tabs" aria-label="切换配色和选题"><button data-which="0" aria-pressed="true">钴蓝与朱红</button><button data-which="1" aria-pressed="false">薄荷与橘</button></div></header>
+<section><figure><video controls playsinline preload="metadata" poster="封面.jpg" src="stage.mp4" aria-label="键帽小剧场动效样片"></video></figure><aside aria-label="点击看这一段"></aside></section>
+<div class="line"><strong><i class="dot"></i><span id="cue"></span></strong><span id="time"></span></div>
+<footer><div id="prompt">用键帽小剧场做这期。</div><button id="copy">复制指令</button></footer>
+</main>
+<script>
+const v=document.querySelector('video'), q=s=>document.querySelector(s), times=[0,6.50,11.5,15.77,23.87];
+const steps=[['撬下一颗键','先看正面，再翻到背面'],['摆出两个选择','同一颗键，来到控制台'],['问号变弹珠','沿着那一点，钻进轨道'],['补上台阶','让卡住的地方看得见'],['翻回正面','同一颗键，有了新用途']];
+const fmt=n=>n<10?'0'+n.toFixed(2):n.toFixed(2);
+const prompts=['用键帽小剧场做这期。','用键帽小剧场的动效做这期，配色换成薄荷与橘。'];
+const play=()=>v.play().catch(()=>{});
+let which=0, version=0;
+function refresh(){const t=v.currentTime||0;const k=times.filter(s=>s<=t+.001).length-1;document.querySelectorAll('aside button').forEach((b,i)=>b.setAttribute('aria-pressed',String(k===i)));q('#time').textContent=fmt(t)+' / 28.20 s';q('#cue').textContent=which?'先查资料，还是先提问？':'先写开头，还是先写结尾？'}
+function jump(t,autoplay){const a=version;const go=()=>{if(a!==version)return;v.currentTime=Math.min(28.17,Math.max(0,t));if(autoplay)play();else v.pause();refresh()};if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true})}
+window.render=seconds=>jump(Number(seconds)||0,false);
+steps.forEach(([title,desc],i)=>{const b=document.createElement('button');b.innerHTML='<b>'+fmt(times[i])+'</b>'+title+'<span>'+desc+'</span>';b.onclick=()=>jump(times[i],true);q('aside').append(b)});
+document.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>{if(i===which)return;const t=v.currentTime,run=!v.paused;version++;which=i;document.body.classList.toggle('alt',!!i);document.querySelectorAll('.tabs button').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));q('#prompt').textContent=prompts[i];v.poster=i?'橘色.jpg':'封面.jpg';v.src=i?'薄荷与橘.mp4':'stage.mp4';jump(t,run);refresh()});
+q('#copy').onclick=async function(){const mark=()=>{const r=document.createRange();r.selectNodeContents(q('#prompt'));const s=getSelection();s.removeAllRanges();s.addRange(r)};try{await navigator.clipboard.writeText(prompts[which]);this.textContent='已复制'}catch{mark();this.textContent=document.execCommand('copy')?'已复制':'按 ⌘ C 复制'}setTimeout(()=>this.textContent='复制指令',1900)};
+v.ontimeupdate=refresh;v.onseeked=refresh;refresh();
+</script></html>
