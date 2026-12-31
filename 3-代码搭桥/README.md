@@ -78,5 +78,5 @@ blender -b data/bridge.blend -P plate.py -- $(seq 172 233)
 ## 说明
 
 - 这段动效用 Python 和 Blender 做成。
-- 源码可以拿去学习、改成自己的视频。请不要原样打包转卖。
+- 许可：MIT，全文见最外层的 `LICENSE`。随便改、随便用，商用也行；转发或再发布源码时，要保留署名。
 - 字体：Sarasa Gothic（更纱黑体），SIL OFL 1.1 授权，见 `fonts/OFL.txt`。

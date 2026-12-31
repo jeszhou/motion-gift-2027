@@ -24,6 +24,7 @@
 - `1-键帽小剧场`：自带的渲染库只支持 M 系列芯片的 Mac 加 Python 3.9；别的电脑或别的 Python 版本，多装一个 `moderngl`（`pip3 install moderngl`）
 
 ## 说明
-- 源码随便改、随便用。字体都是开源字体，许可以各字体自己的为准。
+- 许可：MIT，全文见 `LICENSE`。随便改、随便用，商用也行；转发或再发布源码时，要保留 `LICENSE` 里的署名。
+- 不在 MIT 里的：字体（思源黑体、思源宋体、更纱黑体，Apache 2.0 或 OFL）和 `vendor/` 里的库，都是别人的开源作品，按它们自己的许可。OFL 全文见 `3-代码搭桥/fonts/OFL.txt`。
 - 不带音乐：`2-AI剪辑belike` 只出画面，声音自己配。
 - `2-AI剪辑belike/起步/texh/person.png` 是占位人像，换成你自己的抠像（透明底 PNG）。
